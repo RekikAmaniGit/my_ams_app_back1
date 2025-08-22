@@ -1,0 +1,16 @@
+<p>list-provider works!</p>
+<ng-container *ngIf="listArticle | async as articles">
+<table *ngIf="articles.length > 0; else noArticles">
+    <tr>
+<th>name</th>
+</tr>
+<tr *ngFor="let article of articles">
+<td> {{article.libelle}}</td>
+</tr>
+</table>
+
+</ng-container>
+
+<ng-template #noArticles>
+noProviders
+</ng-template>

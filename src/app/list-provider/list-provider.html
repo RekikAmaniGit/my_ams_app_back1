@@ -1,0 +1,21 @@
+<p>list-provider works!</p>
+<ng-container *ngIf="listprovider | async as providers">
+
+<table *ngIf="providers.length > 0; else noProviders">
+    <tr>
+<th>name</th>
+<th>update</th>
+<th>delete</th>
+</tr>
+<tr *ngFor="let provider of providers">
+<td> {{provider.name}}</td>
+<td> <a class="btn btn-warning" (click)="updateProvider(provider.id)"> Update</a></td>
+<td> <a class="btn btn-danger"  (click)="deleteProvider(provider.id)"> Delete</a></td>
+</tr>
+</table>
+
+</ng-container>
+
+<ng-template #noProviders>
+noProviders
+</ng-template>
